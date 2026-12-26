@@ -3192,6 +3192,13 @@ static NTSTATUS open_wfdxcompat_runtime_alias( const WCHAR *name, UNICODE_STRING
         RtlFreeUnicodeString( nt_name );
         nt_name->Buffer = NULL;
     }
+    else if (!status && !*pwm)
+    {
+        /* Report a DOS path like other builtins do. The host path has no backslash,
+         * and applications walking the loader lists rely on finding one. */
+        RtlFreeUnicodeString( nt_name );
+        build_sysdir_nt_name( name, nt_name );
+    }
     return status;
 }
 #endif
